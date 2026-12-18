@@ -7,7 +7,7 @@ import es from './lang/es.js';
 import ru from './lang/ru.js';
 
 // each language's name in itself, shown on the switch
-export const LANGS = { en: 'English', zh: '\u4e2d\u6587', ja: '\u65e5\u672c\u8a9e', pt: 'Portugu\u00eas', es: 'Espa\u00f1ol', ru: '\u0420\u0443\u0441\u0441\u043a\u0438\u0439' };
+export const LANGS = { en: 'English', zh: '繁體中文', ja: '日本語', pt: 'Português', es: 'Español', ru: 'Русский' };
 const DICT = { zh, ja, pt, es, ru };
 const KEY = 'little-kingdom-chess.lang';
 const store = {
@@ -25,7 +25,7 @@ export function t(en, ...vars) {
 }
 
 function applyStatic() {
-  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang === 'zh' ? 'zh-TW' : lang;
   for (const el of document.querySelectorAll('[data-t]')) {
     el.dataset.en ??= el.textContent;
     el.textContent = t(el.dataset.en);
